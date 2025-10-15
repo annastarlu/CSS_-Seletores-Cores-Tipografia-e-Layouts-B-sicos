@@ -1,0 +1,320 @@
+/* ---------------------------------------------------------
+ Style.css - Atividade 7
+ 1.Crie um projeto e utilize os arquivos index.html e style.css, incluindo o CSS de forma Externa ao HTML, através da tag <link>.
+ 2.Adicione 20 elementos e atribua valores em todas as propriedades de de Content, Padding, Border e Margin.
+ 3.Em seguida, adicione 20 propriedades de Flexbox para manipular os elementos e organizá-los de forma responsiva.
+  4.Em seguida, utilize o Git no VS Code para integrar o projeto a um repositório no GitHub, inicializando o versionamento e realizando a publicação do código.
+  5.Realize melhorias no projeto e a adição de novos recursos, garantindo que o index.html tenha mais de 400 linhas e o style.css tenha mais de 300 linhas.
+  6.Por fim, comente todo o código explicando o que cada parte faz. Documente tudo em um arquivo com o código, repositório e prints e realize o envio na plataforma CANVAS.
+---------------------------------------------------------- */
+
+/* =========================
+   PALETA (variáveis globais)
+   ========================= */
+:root{
+  --blush: #FADADD;        
+  /* superfícies/destaques */
+
+  --mint: #C7EDE6;         
+  /* chips/selos */
+
+  --buttercream: #FFF7E6;  
+  /* fundo principal */
+
+  --berry: #D16D86;        
+  /* botões/CTAs */
+
+  --cocoa: #7B4B3A;        
+  /* títulos/ícones/bordas fortes */
+
+  --charcoal: #2C2C2C;     
+  /* texto padrão */
+
+  /* derivados suaves */
+  --border-soft: #F3DDE2;  
+  /* blush mais discreto para bordas */
+
+  --shadow: 0 10px 20px rgba(43, 34, 30, .12);
+  --radius: 12px;
+}
+
+/* RESET BÁSICO */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.55;
+  background: var(--buttercream);  /* fundo principal */
+  color: var(--charcoal);          /* texto padrão */
+}
+
+/* ACESSIBILIDADE: esconder visualmente sem remover do fluxo */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* CABEÇALHO DO SITE */
+.site-header {
+  /* Box-model completo do header */
+  padding: 24px;                                
+  /* PADDING: espaço interno */
+
+  border-bottom: 4px solid var(--border-soft);  
+  /* BORDER: linha inferior */
+
+  margin-bottom: 16px;                          
+  /* MARGIN: separação do conteúdo abaixo */
+
+  background: var(--blush);                     
+  /* CONTENT: área de conteúdo do header */
+}
+.header-inner { max-width: 1200px; margin: 0 auto; }
+.site-header h1 { margin: 0 0 8px 0; color: var(--cocoa); }
+.site-header .subtitle { margin: 0; color: #705A53; } /* cocoa suavizado */
+
+/* INTRODUÇÃO */
+.intro {
+  padding: 16px;                          
+  /* PADDING da seção */
+
+  margin: 16px;                         
+   /* MARGIN externa */
+
+  border: 1px dashed var(--cocoa);       
+  /* BORDER tracejada (tema confeitaria) */
+
+  background: var(--mint);               
+  /* CONTENT da seção (chips/selos) */
+
+  border-radius: var(--radius);
+}
+
+/* CONTAINER FLEX PRINCIPAL */
+.container {
+  /* PROPRIEDADES FLEX DO CONTAINER (20+) */
+  display: flex;                         
+   /* 1. display:flex */
+
+  flex-direction: row;                    
+  /* 2. flex-direction */
+
+  flex-wrap: wrap;                        
+  /* 3. flex-wrap */
+
+  flex-flow: row wrap;                   
+   /* 4. flex-flow (atalho de direction+wrap) */
+
+  justify-content: space-between;        
+   /* 5. justify-content */
+
+  align-items: stretch;                   
+  /* 6. align-items */
+
+  align-content: flex-start;              
+  /* 7. align-content */
+
+  gap: 16px;                              
+  /* 8. gap */
+
+  row-gap: 16px;                          
+  /* 9. row-gap */
+
+  column-gap: 16px;                       
+  /* 10. column-gap */
+
+  place-content: start;                   
+  /* 11. place-content (atalho) */
+
+  place-items: stretch;                   
+  /* 12. place-items (atalho) */
+
+
+  /* Box-model do container */
+  padding: 16px;                          /* PADDING */
+  margin: 16px;                           /* MARGIN */
+  border: 2px solid var(--border-soft);   /* BORDER */
+  background: var(--blush);               /* CONTENT */
+  min-height: 50vh;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+/* CARDS (itens flex) */
+.card {
+  /* Propriedades Flex do item */
+  flex: 1 1 260px;                        
+  /* Propriedades Diversas*/
+  flex-grow: 1;                       
+  flex-shrink: 1;                      
+  flex-basis: 260px;                    
+  order: 0;                            
+  align-self: auto;                  
+  place-self: auto;                      
+
+  /* Box-model completo do card */
+
+  padding: 16px;                          
+  /* PADDING */
+
+  border: 2px solid var(--cocoa);         
+  /* BORDER base forte para contraste */
+
+  margin: 8px;                            
+  /* MARGIN */
+
+  background: var(--buttercream);         
+  /* CONTENT: cartão cremoso */
+
+  border-radius: var(--radius);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+  background: #FFF2DC; 
+  /* buttercream um pouco mais quente ao hover */
+}
+
+/* ELEMENTOS INTERNOS DO CARD */
+.card-header { margin-bottom: 8px; border-bottom: 1px solid var(--border-soft); padding-bottom: 6px; }
+.card-header h3 { margin: 0; color: var(--cocoa); } /* títulos em Cocoa */
+.card-content { margin-top: 8px; }
+.card-content p { margin: 0 0 8px 0; }
+.card-points { margin: 0; padding-left: 18px; color: var(--charcoal); }
+.card-points li::marker { color: var(--mint); } /* chips/selos */
+.card-footer { margin-top: 10px; }
+.link-acao {
+  display: inline-block;
+  padding: 8px 12px;
+  border: 1px solid #B2556A;              /* berry escurecido */
+  background: var(--berry);               /* botão/CTA */
+  color: #fff;
+  border-radius: 10px;
+  text-decoration: none;
+  pointer-events: none; 
+  /* link estático, sem ação */
+}
+.link-acao:hover { filter: brightness(1.05); }
+
+/*ESTILOS CARDS*/
+.card-0 { padding:8px;  margin:15px; border-color: var(--cocoa);   border-style: dashed; order:4; flex-grow:1; flex-shrink:1; flex-basis:260px; align-self:flex-start; } /*Nao utilizado*/
+.card-1  { padding: 24px; margin: 18px; border-color: #D16D86; border-style: dashed; order: 2; flex-grow: 1; flex-shrink: 0; flex-basis: 280px; align-self: flex-start; }
+
+
+/* RESPONSIVIDADE — media queries */
+@media (max-width: 1200px) {
+  .container { justify-content: space-around; }
+}
+@media (max-width: 900px) {
+  .container { flex-direction: row; justify-content: center; place-content: center; } /* 20. place-content (reforço) */
+  .card { place-self: auto; } /* 21. place-self (reforço) */
+}
+@media (max-width: 700px) {
+  .container { gap: 12px; row-gap: 12px; column-gap: 12px; }
+}
+@media (max-width: 600px) {
+  .container { flex-direction: column; align-items: stretch; gap: 12px; }
+  .card { margin: 4px; }
+}
+
+/* ===========================
+   Seção: Últimas Encomendas
+   =========================== */
+
+.galeria {
+  background: var(--blush);
+  border-top: 4px solid var(--border-soft);
+  padding: 24px 0;
+  margin-top: 8px;
+}
+
+.galeria .header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.galeria h2 {
+  margin: 0 0 6px 0;
+  color: var(--cocoa);
+}
+
+.galeria-subtitle {
+  margin: 0 0 16px 0;
+  color: #705A53; /* cocoa suavizado */
+}
+
+/* Usando FLEXBOX para manter a proposta da atividade */
+.galeria-grid {
+  display: flex;                 /* flex container */
+  flex-wrap: wrap;               /* quebra para linhas novas */
+  gap: 16px;                     /* espaçamento entre itens */
+  justify-content: space-between;
+  align-items: stretch;
+  padding: 8px 0;
+}
+
+/* Cada item (figure) é um flex item responsivo */
+.galeria-item {
+  flex: 1 1 260px;               /* cresce, encolhe, base 260px */
+  margin: 0;                     /* controla o espaçamento pelo gap */
+  background: var(--buttercream);
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;                 /* permite controlar figcaption */
+  flex-direction: column;
+}
+
+.galeria-item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;          /* mantém proporção agradável */
+  object-fit: cover;            /* preenche sem distorcer */
+  display: block;
+}
+
+.galeria-item figcaption {
+  padding: 10px 12px;
+  border-top: 1px dashed var(--cocoa);
+  color: var(--charcoal);
+  font-size: 0.95rem;
+}
+
+/* Hover suave (sem JS) */
+.galeria-item:hover img {
+  filter: brightness(1.04) saturate(1.02);
+}
+.galeria-item:hover figcaption {
+  background: color-mix(in oklab, var(--mint), white 70%);
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+  .galeria-grid {
+    justify-content: center;    /* centraliza quando faltar espaço */
+    gap: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .galeria-grid {
+    gap: 12px;
+  }
+  .galeria-item {
+    flex-basis: 100%;         
+  }
+}
+
+
+
